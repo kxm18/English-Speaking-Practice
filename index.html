@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B1 English Discussion Prompts</title>
+<style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 20px; background: #f4f4f4; }
+    #prompt { font-size: 1.4em; margin: 20px 0; }
+    #timer { font-size: 2em; color: #d9534f; }
+    button { padding: 10px 20px; font-size: 1em; margin-top: 20px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>English Discussion Practice (B1 Level)</h1>
+<div id="prompt">Click "New Prompt" to start</div>
+<div id="timer">60</div>
+<button onclick="newPrompt()">New Prompt</button>
+
+<script>
+const prompts = [
+    "What is your favorite way to spend a weekend?",
+    "Describe a memorable trip you have taken.",
+    "Do you prefer living in a city or in the countryside? Why?",
+    "What is one skill you would like to learn and why?",
+    "How do you usually celebrate your birthday?",
+    "What is your opinion about online learning?",
+    "Describe a person who inspires you.",
+    "What is your favorite season and why?",
+    "If you could change one thing in your town, what would it be?",
+    "Do you prefer reading books or watching movies? Why?"
+];
+
+let timerInterval;
+
+function newPrompt() {
+    // Pick a random prompt
+    const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+    document.getElementById("prompt").textContent = randomPrompt;
+
+    // Reset timer
+    let timeLeft = 60;
+    document.getElementById("timer").textContent = timeLeft;
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("timer").textContent = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById("prompt").textContent = "⏳ Time's up! Click 'New Prompt' to try again.";
+        }
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
